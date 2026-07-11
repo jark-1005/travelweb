@@ -1,0 +1,50 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-[#0A0F1C] text-[#F7F4EC] antialiased overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif;
+    letter-spacing: -0.01em;
+  }
+  .font-label {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[#F7F4EC]/5 border border-[#F7F4EC]/10 backdrop-blur-[18px] rounded-[20px];
+  }
+  .btn-primary {
+    @apply bg-gradient-to-r from-[#F0654D] to-[#F5A524] text-[#0A0F1C] shadow-[0_10px_30px_-10px_rgba(240,101,77,0.55)] hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-8px_rgba(240,101,77,0.7)];
+  }
+}
+
+/* Aurora Backdrop */
+.aurora {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
+}
+.aurora span {
+  position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; mix-blend-mode: screen;
+  animation: drift 22s ease-in-out infinite;
+}
+.aurora span:nth-child(1) { width: 520px; height: 520px; background: #2DD4C8; top: -160px; left: -120px; animation-delay: 0s; }
+.aurora span:nth-child(2) { width: 460px; height: 460px; background: #8B7CF6; top: 60px; right: -140px; animation-delay: -7s; }
+.aurora span:nth-child(3) { width: 420px; height: 420px; background: #F5A524; bottom: -180px; left: 30%; opacity: 0.35; animation-delay: -14s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.12); }
+}
+
+.grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay; pointer-events: none;
+}
